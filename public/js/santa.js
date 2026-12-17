@@ -109,6 +109,43 @@
     </g>
   </svg>`;
 
+  /* ---------- Schlitten mit Rentieren (eigenes SVG, fliegt nach rechts) ---------- */
+  const deer = (x, lead) => `<g class="sl-deer${lead ? ' sl-lead' : ''}">
+      <path d="M${x + 14} 78 L${x + 2} 88 M${x + 19} 80 L${x + 9} 94" class="sl-leg sl-back"/>
+      <path d="M${x + 44} 78 L${x + 57} 88 M${x + 39} 80 L${x + 48} 94" class="sl-leg sl-front"/>
+      <ellipse cx="${x + 29}" cy="70" rx="27" ry="12.5" fill="#8a5a33"/>
+      <ellipse cx="${x + 30}" cy="75" rx="17" ry="6" fill="#b98556"/>
+      <path d="M${x + 3} 66 q-7 -3 -6 -9" stroke="#8a5a33" stroke-width="5" stroke-linecap="round" fill="none"/>
+      <path d="M${x + 47} 66 L${x + 59} 46" stroke="#8a5a33" stroke-width="11" stroke-linecap="round"/>
+      <path d="M${x + 58} 34 l-5 -13 M${x + 56} 27 l-7 -2 M${x + 63} 33 l3 -13 M${x + 65} 25 l7 -4" stroke="#6b4423" stroke-width="3" stroke-linecap="round" fill="none"/>
+      <ellipse cx="${x + 63}" cy="42" rx="11" ry="7.5" fill="#8a5a33"/>
+      <ellipse cx="${x + 54}" cy="36" rx="3" ry="5" fill="#6b4423" transform="rotate(-30 ${x + 54} 36)"/>
+      <circle cx="${x + 63}" cy="40" r="1.8" fill="#1d1d2b"/>
+      <circle cx="${x + 74}" cy="43" r="${lead ? 4.5 : 3.2}" fill="${lead ? '#ff2a3c' : '#3a2416'}" class="${lead ? 'sl-nose' : ''}"/>
+      <path d="M${x + 40} 62 q8 4 14 -4" stroke="#c8102e" stroke-width="4" fill="none"/>
+      <circle cx="${x + 47}" cy="62" r="2.6" fill="#f5c542"/>
+    </g>`;
+  const SLEIGH = `<svg class="sl-svg" viewBox="-10 0 340 110" aria-hidden="true" focusable="false">
+    <path d="M114 62 Q150 76 172 64 M114 62 Q200 86 262 64" stroke="#8b5a2b" stroke-width="1.8" fill="none"/>
+    ${deer(150, false)}${deer(240, true)}
+    <g class="sl-sleigh">
+      <rect x="10" y="22" width="18" height="16" rx="2" fill="#1f7a4d"/><rect x="17" y="22" width="4" height="16" fill="#f5c542"/>
+      <circle cx="30" cy="38" r="15" fill="#a0693a"/><path d="M24 24 q6 -8 12 0" stroke="#7a4d28" stroke-width="3" fill="none"/>
+      <circle cx="62" cy="46" r="21" fill="#d62839"/>
+      <circle cx="64" cy="22" r="11.5" fill="#f6c9a8"/>
+      <path d="M53 22 q0 16 11 18 q11 -2 11 -18 q-5 6 -11 6 q-6 0 -11 -6Z" fill="#fff"/>
+      <circle cx="68" cy="20" r="1.6" fill="#1d1d2b"/><circle cx="71" cy="24" r="2.6" fill="#f08080"/>
+      <path d="M52 15 Q56 0 70 2 Q80 4 84 14 L78 16 Q74 10 70 11 L74 15Z" fill="#d62839"/>
+      <rect x="51" y="12" width="26" height="6" rx="3" fill="#fff"/><circle cx="84" cy="15" r="4" fill="#fff"/>
+      <g class="sl-arm"><path d="M74 40 L88 22" stroke="#c21f30" stroke-width="8" stroke-linecap="round"/><circle cx="89" cy="20" r="5" fill="#1f7a4d"/></g>
+      <path d="M6 48 H100 Q120 48 118 66 Q116 86 96 86 H24 Q6 86 6 48Z" fill="#c8102e"/>
+      <path d="M6 48 Q-4 38 8 30" stroke="#f5c542" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <path d="M14 58 H104" stroke="#f5c542" stroke-width="3" stroke-linecap="round"/>
+      <path d="M28 86 V97 M92 86 V97" stroke="#f5c542" stroke-width="3.5"/>
+      <path d="M0 97 H112 Q128 97 124 82" stroke="#f5c542" stroke-width="4.5" fill="none" stroke-linecap="round"/>
+    </g>
+  </svg>`;
+
   /* ---------- Sprüche ---------- */
   const LINES = {
     hello: ['Ho ho ho! Willkommen bei Quizmas!', 'Ho ho ho! Wer ist bereit fürs Quiz?'],
@@ -262,7 +299,26 @@
     function later(ms, fn) { actTimers.push(setTimeout(fn, ms)); }
     function every(ms, fn) { const id = setInterval(fn, ms); actTimers.push(id); }
 
+    let sleighEl = null;
+    function launchSleigh() {
+      if (sleighEl) sleighEl.remove();
+      const el = h('div', { class: 'santa-sleigh', html: SLEIGH, style: { top: `${Math.round(rand(2, 9))}vh` } });
+      document.body.appendChild(el);
+      sleighEl = el;
+      // Glitzerspur
+      every(110, () => {
+        if (!el.isConnected) return;
+        const r = el.getBoundingClientRect();
+        const sp = h('span', { class: 'sleigh-spark', text: pick(['✨', '✦', '·', '❄']),
+          style: { left: `${r.left + r.width * 0.04 + rand(-6, 6)}px`, top: `${r.top + r.height * rand(0.55, 0.85)}px` } });
+        document.body.appendChild(sp);
+        setTimeout(() => sp.remove(), 1300);
+      });
+      setTimeout(() => { el.remove(); if (sleighEl === el) sleighEl = null; }, 8200);
+    }
+
     function stop() {
+      if (sleighEl) { sleighEl.remove(); sleighEl = null; }
       actTimers.forEach((t) => { clearTimeout(t); clearInterval(t); });
       actTimers = [];
       act = null;
@@ -353,6 +409,14 @@
         cls('is-tilt'); setFace('sneaky');
       } },
       wink: { ms: 1300, peek: true, run() { setFace('wink'); } },
+      fly: { ms: 10500, run() {
+        cls('is-duck');
+        later(600, launchSleigh);
+        later(8800, () => {
+          fig.classList.remove('is-duck'); cls('is-jump');
+          say(pick(['Ho ho ho! Proberunde mit Rudolph! 🦌', 'Puh, die Rentiere sind heute flott!', 'Ho ho ho! Frohe Weihnachten! 🛷']), 'laugh');
+        });
+      } },
 
       // Nur wenn im Hintergrund Musik läuft: stille Emotes zum Takt
       vibe: { ms: 5200, peek: true, music: true, run() {
@@ -492,8 +556,12 @@
     }
     function trickPose() {
       if (!act) act = 'trick';
-      pose('point');
-      if (!props.querySelector('.point')) prop('👈', 'point');
+      pose('sign');
+      if (!props.querySelector('.santa-sign')) {
+        props.appendChild(h('div', { class: `santa-sign tile-${QM.STYLE_KEYS[trick.style] || 'red'}` },
+          h('span', { class: 'santa-sign-ico', html: QM.styleIcon(trick.style) }),
+          h('span', { class: 'santa-sign-text', text: trick.text })));
+      }
     }
     function trickSay(kind) {
       if (mode !== 'perch' || !trick) return;
@@ -513,7 +581,7 @@
       const q = s.question;
       if (!q || q.trick == null) return false;
       const tile = document.querySelectorAll('.qs .tiles .tile')[q.trick] || null;
-      trick = { i: q.trick, text: String(q.answers[q.trick] || ''), shape: SHAPE[q.styles[q.trick]] || 'diese da', emo: SHAPE_EMO[q.styles[q.trick]] || '', tile };
+      trick = { i: q.trick, style: q.styles[q.trick], text: String(q.answers[q.trick] || ''), shape: SHAPE[q.styles[q.trick]] || 'diese da', emo: SHAPE_EMO[q.styles[q.trick]] || '', tile };
       if (tile) tile.classList.add('santa-pick');
       return true;
     }

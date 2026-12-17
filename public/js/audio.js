@@ -243,7 +243,13 @@
   // Eigene Musik: alle Titel nacheinander, am Ende wieder von vorn (Playlist in Schleife)
   function playTrackItem(s) {
     if (s.stopped || !playlist || !playlist.items.length) return;
-    const item = playlist.items[playlist.idx % playlist.items.length];
+    // Nächsten schon geladenen Titel nehmen (die übrigen laden evtl. noch im Hintergrund)
+    const n = playlist.items.length;
+    let k = 0;
+    while (k < n && !playlist.items[(playlist.idx + k) % n].buf) k++;
+    if (k >= n) return;
+    playlist.idx = (playlist.idx + k) % n;
+    const item = playlist.items[playlist.idx];
     const src = ctx.createBufferSource();
     src.buffer = item.buf;
     src.connect(s.bus);
@@ -318,10 +324,13 @@
     if (p && typeof p.then === 'function') p.then(resolve, reject);
   });
 
+  // Titel der Reihe nach laden: Sobald der erste fertig ist, läuft er – die übrigen
+  // kommen im Hintergrund dazu. Bis dahin bleibt es still (kein „Jingle Bells“ vorweg).
   async function loadTrack(t) {
     const c = init();
     if (!c) return;
-    await Promise.all(t.items.map(async (item) => {
+    t.loading = true;
+    for (const item of t.items) {
       try {
         const res = await fetch(item.url, { cache: 'no-store' });
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
@@ -330,17 +339,24 @@
         item.buf = await decode(c, data);
       } catch (e) {
         item.buf = null;
+        item.failed = true;
         console.warn('Musikdatei konnte nicht geladen werden:', item.key, e && e.message);
       }
-    }));
-    if (playlist !== t) return;
+      if (playlist !== t) return;
+      if (item.buf) switchToOwn();
+    }
+    t.loading = false;
     t.items = t.items.filter((i) => i.buf);
     if (!t.items.length) {
       playlist = null; // keine Datei brauchbar → weiter mit „Jingle Bells“
+      applyMusic();
       return;
     }
     t.idx = Math.min(t.idx || 0, t.items.length - 1);
-    // Läuft schon „Jingle Bells“ in der Lobby? Dann sanft auf die eigene Musik wechseln.
+  }
+
+  function switchToOwn() {
+    // Läuft noch die eingebaute Musik statt der eigenen? Dann sanft auf die eigene wechseln.
     if (current && current.name === 'lobby' && !current.custom) {
       stopSong(current);
       current = null;
@@ -351,8 +367,10 @@
   // Bei eigener Musik läuft die Playlist auch während der Fragen weiter
   // (statt der synthetischen Spannungs-Schleife).
   function effectiveWanted() {
-    if (wanted === 'think' && playlist && playlist.items.some((i) => i.buf)) return 'lobby';
-    return wanted;
+    if (!playlist || !wanted) return wanted;
+    if (playlist.items.some((i) => i.buf)) return wanted === 'think' ? 'lobby' : wanted;
+    // Eigene Musik lädt noch: lieber kurz Stille als die eingebaute Melodie vorweg
+    return playlist.loading ? null : wanted;
   }
 
   function applyMusic() {

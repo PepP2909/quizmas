@@ -147,8 +147,6 @@
 .santa-host[data-mode='perch'] .santa-stage { transform: translateY(4%); }
 .santa-host[data-mode='perch'] .santa-bubble { left: auto; right: 70%; bottom: 80%; transform-origin: 100% 100%; }
 .santa-host[data-mode='perch'] .santa-bubble::after { left: auto; right: 14px; border-left-width: 12px; border-right-width: 4px; }
-.santa-prop.point { left: -6%; top: 80%; font-size: calc(var(--w) * 0.24); animation: s-pointing 0.5s ease-in-out infinite alternate; }
-[data-pose='point'] .s-arm-l { transform: rotate(58deg); }
 .tile.santa-pick { animation: s-pick 0.9s ease-in-out infinite; box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.95), 0 0 34px 6px rgba(255, 240, 180, 0.65); }
 
 /* Musik-Emotes */
@@ -161,10 +159,68 @@
 [data-pose='conduct'] .s-arm-r { animation: s-cond-r 0.65s ease-in-out infinite alternate; }
 [data-pose='conduct'] .s-arm-l { animation: s-cond-l 0.65s ease-in-out infinite alternate; }
 
-@keyframes s-pointing { from { transform: translateX(0); } to { transform: translateX(-18%); } }
 @keyframes s-pick { 50% { transform: translateY(-5px) scale(1.025); } }
 @keyframes s-sway { from { transform: rotate(-3deg); } to { transform: rotate(3deg); } }
 @keyframes s-rock { from { transform: rotate(-4deg) translateY(0); } to { transform: rotate(2deg) translateY(-3%); } }
 @keyframes s-strum { from { transform: rotate(70deg); } to { transform: rotate(40deg); } }
 @keyframes s-cond-r { from { transform: rotate(-150deg); } to { transform: rotate(-95deg); } }
 @keyframes s-cond-l { from { transform: rotate(95deg); } to { transform: rotate(150deg); } }
+
+/* Schlitten mit Rentieren: fliegt hinter den Inhalten über den Himmel */
+.santa-sleigh {
+  position: fixed;
+  left: 0;
+  width: clamp(220px, 26vw, 440px);
+  z-index: 6;
+  pointer-events: none;
+  animation: sl-fly 8s linear forwards;
+  filter: drop-shadow(0 6px 10px rgba(0, 0, 20, 0.4));
+}
+.sl-svg { display: block; width: 100%; height: auto; overflow: visible; animation: sl-bob 1.4s ease-in-out infinite alternate; }
+.sl-svg g, .sl-svg path { transform-box: fill-box; }
+.sl-leg { stroke: #6b4423; stroke-width: 4.5; stroke-linecap: round; fill: none; transform-origin: 50% 0; }
+.sl-front { animation: sl-gallop 0.36s ease-in-out infinite alternate; }
+.sl-back { animation: sl-gallop 0.36s ease-in-out infinite alternate-reverse; }
+.sl-lead { animation: sl-bob 0.7s ease-in-out infinite alternate; }
+.sl-nose { animation: sl-glow 0.6s ease-in-out infinite alternate; }
+.sl-arm { transform-origin: 0% 100%; animation: sl-wave 0.4s ease-in-out infinite alternate; }
+.sleigh-spark { position: fixed; z-index: 6; pointer-events: none; color: #fff7c2; font-size: 16px; text-shadow: 0 0 8px #ffd76a; animation: sl-spark 1.3s ease-out forwards; }
+
+@keyframes sl-fly {
+  0% { transform: translate(-110%, 10vh) rotate(-6deg); }
+  50% { transform: translate(45vw, 0) rotate(-3deg); }
+  100% { transform: translate(105vw, -6vh) rotate(-8deg); }
+}
+@keyframes sl-bob { from { translate: 0 0; } to { translate: 0 -6px; } }
+@keyframes sl-gallop { from { rotate: -22deg; } to { rotate: 22deg; } }
+@keyframes sl-glow { from { filter: drop-shadow(0 0 2px #ff2a3c); } to { filter: drop-shadow(0 0 9px #ff5a6a); } }
+@keyframes sl-wave { from { rotate: -12deg; } to { rotate: 14deg; } }
+@keyframes sl-spark { from { opacity: 1; transform: scale(1); } to { opacity: 0; transform: translateY(18px) scale(0.4); } }
+
+/* Trickser: hält die falsche Antwort als Schild vor den Bauch */
+.santa-sign {
+  position: absolute;
+  right: 40%;
+  top: 46%;
+  translate: 0 -50%;
+  width: clamp(175px, calc(var(--w) * 2), 300px);
+  display: flex;
+  align-items: center;
+  gap: 0.4em;
+  padding: 0.5em 0.7em;
+  border-radius: 12px;
+  font: 700 clamp(18px, calc(var(--w) * 0.17), 26px)/1.15 Fredoka, system-ui, sans-serif;
+  color: #fff;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+  background: linear-gradient(var(--c1, #f0435a), var(--c2, #c81d34));
+  border: 3px solid #fff;
+  box-shadow: 0 6px 14px rgba(0, 0, 30, 0.45);
+  transform-origin: 100% 50%;
+  animation: pop-in 0.35s cubic-bezier(0.2, 1.4, 0.4, 1) both, sign-wave 1.2s 0.35s ease-in-out infinite alternate;
+}
+[data-pose='sign'] .s-arm-l { transform: rotate(72deg); }
+[data-pose='sign'] .s-arm-r { animation: s-wave 0.6s ease-in-out infinite alternate; }
+.santa-sign-ico { flex: none; width: 1.2em; height: 1.2em; display: grid; }
+.santa-sign-ico svg { width: 100%; height: 100%; }
+.santa-sign-text { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+@keyframes sign-wave { from { rotate: -4deg; } to { rotate: 4deg; } }
