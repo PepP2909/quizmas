@@ -143,10 +143,10 @@
 .santa-host[data-mode='peek'] .santa-bubble::after { left: auto; right: 14px; border-left-width: 12px; border-right-width: 4px; }
 
 /* Host beim Antworten: steht rechts auf den Kacheln und macht Werbung für eine falsche Antwort */
-.santa-host[data-mode='perch'] { left: auto; right: max(1vw, var(--safe-r, 0px)); bottom: var(--sb, 0px); }
-.santa-host[data-mode='perch'] .santa-stage { transform: translateY(4%); }
-.santa-host[data-mode='perch'] .santa-bubble { left: auto; right: 70%; bottom: 80%; transform-origin: 100% 100%; }
-.santa-host[data-mode='perch'] .santa-bubble::after { left: auto; right: 14px; border-left-width: 12px; border-right-width: 4px; }
+.santa-host[data-mode='perch'] { left: var(--sl, auto); right: auto; bottom: var(--sb, 0px); }
+.santa-host[data-mode='perch'] .santa-stage { transform: translateY(3%); }
+.santa-host[data-mode='perch'] .santa-bubble { left: 50%; bottom: 97%; max-width: min(320px, 28vw); width: max-content; translate: -50% 0; transform-origin: 50% 100%; }
+.santa-host[data-mode='perch'] .santa-bubble::after { left: calc(50% - 8px); }
 .tile.santa-pick { animation: s-pick 0.9s ease-in-out infinite; box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.95), 0 0 34px 6px rgba(255, 240, 180, 0.65); }
 
 /* Musik-Emotes */
@@ -200,26 +200,24 @@
 /* Trickser: hält die falsche Antwort als Schild vor den Bauch */
 .santa-sign {
   position: absolute;
-  right: 40%;
-  top: 46%;
-  translate: 0 -50%;
-  width: clamp(175px, calc(var(--w) * 2), 300px);
+  left: 50%;
+  top: 66%;
+  translate: -50% -50%;
+  width: clamp(170px, calc(var(--w) * 1.6), 360px);
   display: flex;
   align-items: center;
+  justify-content: center;
   gap: 0.4em;
   padding: 0.5em 0.7em;
   border-radius: 12px;
-  font: 700 clamp(18px, calc(var(--w) * 0.17), 26px)/1.15 Fredoka, system-ui, sans-serif;
+  font: 700 clamp(17px, calc(var(--w) * 0.12), 28px)/1.15 Fredoka, system-ui, sans-serif;
   color: #fff;
   text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
   background: linear-gradient(var(--c1, #f0435a), var(--c2, #c81d34));
   border: 3px solid #fff;
   box-shadow: 0 6px 14px rgba(0, 0, 30, 0.45);
-  transform-origin: 100% 50%;
   animation: pop-in 0.35s cubic-bezier(0.2, 1.4, 0.4, 1) both, sign-wave 1.2s 0.35s ease-in-out infinite alternate;
 }
-[data-pose='sign'] .s-arm-l { transform: rotate(72deg); }
-[data-pose='sign'] .s-arm-r { animation: s-wave 0.6s ease-in-out infinite alternate; }
 .santa-sign-ico { flex: none; width: 1.2em; height: 1.2em; display: grid; }
 .santa-sign-ico svg { width: 100%; height: 100%; }
 .santa-sign-text { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }

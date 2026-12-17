@@ -505,6 +505,7 @@
       if (m !== 'perch') {
         root.style.removeProperty('--w');
         root.style.removeProperty('--sb');
+        root.style.removeProperty('--sl');
       }
       if (m === 'hide') {
         stop();
@@ -537,16 +538,25 @@
       const tiles = document.querySelector('.qs .tiles');
       if (!tiles) return;
       const t = tiles.getBoundingClientRect();
-      const count = document.querySelector('.qs .qs-count');
-      const mid = document.querySelector('.qs .qs-mid');
-      const c = count ? count.getBoundingClientRect() : null;
-      const normal = Math.min(220, Math.max(120, window.innerWidth * 0.12));
-      let top = mid ? mid.getBoundingClientRect().top : t.top - 200;
-      let maxW = c ? window.innerWidth - c.right - 14 : normal;
-      if (maxW < 70) { maxW = normal; if (c) top = c.bottom + 4; } // kein Platz daneben: über dem Zähler-Bereich
-      const w = Math.max(64, Math.min(normal, maxW, (t.top - top) / 1.08));
+      const W = window.innerWidth;
+      const rect = (sel) => { const e = document.querySelector(sel); return e ? e.getBoundingClientRect() : null; };
+      const ball = rect('.qs .qs-media .bauble') || rect('.qs .qs-media');
+      const count = rect('.qs .qs-count');
+      const q = rect('.qs .qs-qwrap');
+      // Bevorzugt: groß in der freien Fläche zwischen Christbaumkugel und Antwort-Zähler
+      const gapL = (ball ? ball.right : W * 0.55) + 12;
+      const gapR = (count ? count.left : W) - 12;
+      const availH = t.top - (q ? q.bottom : t.top - 260) - 12;
+      let w = Math.min(250, (gapR - gapL) * 0.75, availH / 1.12);
+      let left = gapL + Math.max(0, (gapR - gapL - w) * 0.35);
+      if (w < 100) {
+        // Schmaler Bildschirm: rechts außen, so groß es geht
+        w = Math.max(80, Math.min(200, availH / 1.12, W * 0.2));
+        left = W - w - Math.max(8, W * 0.01);
+      }
       root.style.setProperty('--w', `${Math.round(w)}px`);
-      root.style.setProperty('--sb', `${Math.round(window.innerHeight - t.top - w * 0.06)}px`);
+      root.style.setProperty('--sl', `${Math.round(left)}px`);
+      root.style.setProperty('--sb', `${Math.round(window.innerHeight - t.top - w * 0.04)}px`);
     }
     window.addEventListener('resize', fitPerch);
 
@@ -556,7 +566,7 @@
     }
     function trickPose() {
       if (!act) act = 'trick';
-      pose('sign');
+      pose('hold');
       if (!props.querySelector('.santa-sign')) {
         props.appendChild(h('div', { class: `santa-sign tile-${QM.STYLE_KEYS[trick.style] || 'red'}` },
           h('span', { class: 'santa-sign-ico', html: QM.styleIcon(trick.style) }),
@@ -599,7 +609,7 @@
         if (s.phase === 'lobby') {
           const before = new Map(prev.players.map((p) => [p.id, p]));
           const fresh = s.players.filter((p) => !before.has(p.id));
-          const santaFan = s.players.find((p) => p.avatar === '🎅' && (!before.has(p.id) || before.get(p.id).avatar !== '🎅'));
+          const santaFan = s.players.find((p) => p.avatar === 0 && (!before.has(p.id) || before.get(p.id).avatar !== 0));
           if (santaFan) react(`Hey ${santaFan.name}! Das ist MEIN Kostüm! 😠`, 'angry');
           else if (fresh.length) react(say1('join', fresh[fresh.length - 1].name), pick(['happy', 'laugh', 'wink']));
         }

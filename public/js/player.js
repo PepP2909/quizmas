@@ -154,7 +154,10 @@
       update(s) {
         count.textContent = s.qIndex >= 0 ? `Frage ${s.qIndex + 1} von ${s.total}` : 'Gleich geht’s los';
         pin.textContent = `PIN ${fmtPin(s.pin)}`;
-        av.textContent = AVATARS[s.me.avatar] || '';
+        if (av.dataset.av !== String(s.me.avatar)) {
+          av.dataset.av = String(s.me.avatar);
+          QM.fillAvatar(av, s.me.avatar);
+        }
         name.textContent = s.me.name;
         if (s.me.score !== shown) {
           const from = shown;
@@ -375,7 +378,7 @@
         if (s.me.avatar !== av) {
           av = s.me.avatar;
           ball.textContent = '';
-          ball.append(QM.bauble(AVATARS[av], av), h('span', { class: 'me-edit', html: ICONS.edit }));
+          ball.append(QM.bauble(av, QM.avIndex(av)), h('span', { class: 'me-edit', html: ICONS.edit }));
         }
       },
     };
@@ -390,6 +393,8 @@
       setTimeout(() => wrap.remove(), 200);
     };
     const onKey = (e) => { if (e.key === 'Escape') close(); };
+
+    /* --- Emoji-Auswahl --- */
     const grid = h('div', { class: 'av-grid' }, AVATARS.map((a, i) =>
       h('button', {
         class: `av-opt${i === cur ? ' is-on' : ''}`,
@@ -402,9 +407,78 @@
           chooseAvatar(i);
         },
       })));
+
+    /* --- Figur bauen --- */
+    let parts = QM.charParts(QM.isChar(cur) ? cur : QM.randomChar());
+    const preview = h('div', { class: 'cb-preview' });
+    const rows = h('div', { class: 'cb-rows' });
+    const redraw = () => {
+      const code = QM.charCode(parts);
+      preview.textContent = '';
+      preview.appendChild(QM.bauble(code, QM.avIndex(code)));
+      rows.querySelectorAll('[data-k]').forEach((row) => {
+        const k = row.dataset.k;
+        const i = QM.CHAR_KEYS.indexOf(k);
+        const val = row.querySelector('.cb-val');
+        if (val) val.textContent = QM.CHAR[k].names[parts[i]];
+        row.querySelectorAll('.cb-swatch').forEach((sw, n) => sw.classList.toggle('is-on', n === parts[i]));
+      });
+    };
+    const step = (k, d) => {
+      const i = QM.CHAR_KEYS.indexOf(k);
+      const n = (QM.CHAR[k].values || QM.CHAR[k].names).length;
+      parts[i] = (parts[i] + d + n) % n;
+      redraw();
+    };
+    for (const k of QM.CHAR_KEYS) {
+      const def = QM.CHAR[k];
+      const i = QM.CHAR_KEYS.indexOf(k);
+      if (def.values) {
+        rows.appendChild(h('div', { class: 'cb-row', 'data-k': k },
+          h('span', { class: 'cb-label', text: def.label }),
+          h('div', { class: 'cb-swatches' }, def.values.map((c, n) =>
+            h('button', {
+              class: 'cb-swatch',
+              type: 'button',
+              style: { '--c': c },
+              'aria-label': `${def.label} ${def.names ? def.names[n] : n + 1}`,
+              onClick: () => { parts[i] = n; redraw(); },
+            })))));
+      } else {
+        rows.appendChild(h('div', { class: 'cb-row', 'data-k': k },
+          h('span', { class: 'cb-label', text: def.label }),
+          h('div', { class: 'cb-stepper' },
+            h('button', { class: 'cb-arrow', type: 'button', 'aria-label': `${def.label} zurück`, text: '‹', onClick: () => step(k, -1) }),
+            h('span', { class: 'cb-val' }),
+            h('button', { class: 'cb-arrow', type: 'button', 'aria-label': `${def.label} weiter`, text: '›', onClick: () => step(k, 1) }))));
+      }
+    }
+    const builder = h('div', { class: 'cb' },
+      preview,
+      rows,
+      h('div', { class: 'cb-actions' },
+        h('button', { class: 'btn btn-soft', type: 'button', onClick: () => { parts = QM.charParts(QM.randomChar()); redraw(); } }, QM.icon('dice'), 'Zufall'),
+        h('button', { class: 'btn btn-primary', type: 'button', onClick: () => { close(); chooseAvatar(QM.charCode(parts)); } }, 'Speichern')));
+    redraw();
+
+    /* --- Reiter --- */
+    const tabBuild = h('button', { class: 'cb-tab', type: 'button', text: 'Figur bauen' });
+    const tabEmoji = h('button', { class: 'cb-tab', type: 'button', text: 'Emoji' });
+    const setTab = (build) => {
+      builder.hidden = !build;
+      grid.hidden = build;
+      tabBuild.classList.toggle('is-on', build);
+      tabEmoji.classList.toggle('is-on', !build);
+    };
+    tabBuild.addEventListener('click', () => setTab(true));
+    tabEmoji.addEventListener('click', () => setTab(false));
+    setTab(true); // Figur bauen zuerst zeigen
+
     const wrap = h('div', { class: 'modal', role: 'dialog', 'aria-modal': 'true', 'aria-label': 'Avatar wählen' },
       h('div', { class: 'modal-card av-card' },
-        h('h2', { text: 'Wähle deinen Avatar' }),
+        h('h2', { text: 'Dein Avatar' }),
+        h('div', { class: 'cb-tabs' }, tabBuild, tabEmoji),
+        builder,
         grid,
         h('button', { class: 'btn btn-soft btn-block', type: 'button', onClick: close }, 'Abbrechen')));
     wrap.addEventListener('click', (e) => { if (e.target === wrap) close(); });
@@ -635,7 +709,7 @@
       wait.hidden = true;
       res.hidden = false;
       const top = f.rank <= 3;
-      const medal = QM.bauble(top ? String(f.rank) : AVATARS[s.me.avatar], s.me.avatar);
+      const medal = QM.bauble(top ? String(f.rank) : s.me.avatar, QM.avIndex(s.me.avatar));
       if (top) medal.classList.add('medal', `medal-${f.rank}`);
       res.append(
         medal,
@@ -647,6 +721,11 @@
         h('p', { class: 'pfinal-foot', text: 'Danke fürs Mitspielen! Frohe Weihnachten!' }));
       if (top) {
         QM.confetti({ count: f.rank === 1 ? 220 : 130, duration: 5500 });
+        QM.confettiCannons();
+        if (f.rank === 1) {
+          QM.fireworks({ duration: 7000, every: 800 });
+          res.classList.add('is-champ');
+        }
         if (navigator.vibrate) {
           try { navigator.vibrate([60, 50, 60, 50, 120]); } catch { /* egal */ }
         }

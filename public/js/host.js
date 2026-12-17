@@ -422,7 +422,11 @@
           chips.set(p.id, c);
           list.appendChild(c);
         }
-        c.querySelector('.pchip-av').textContent = AVATARS[p.avatar] || AVATARS[0];
+        const avEl = c.querySelector('.pchip-av');
+        if (avEl.dataset.av !== String(p.avatar)) {
+          avEl.dataset.av = String(p.avatar);
+          QM.fillAvatar(avEl, p.avatar);
+        }
         c.querySelector('.pchip-name').textContent = p.name;
         c.classList.toggle('is-offline', !p.online);
         c.title = p.online ? `${p.name} entfernen` : `${p.name} (gerade nicht verbunden) entfernen`;
@@ -619,7 +623,7 @@
         const rank = h('span', { class: 'sb-rank', text: r.prevRank ? `${r.prevRank}.` : '' });
         const row = h('div', { class: 'sb-row', style: { '--i': i } },
           rank,
-          h('span', { class: 'sb-av', text: AVATARS[r.avatar] || '' }),
+          QM.avatarEl(r.avatar, 'sb-av'),
           h('span', { class: 'sb-name', text: r.name }),
           r.streak >= 2 ? h('span', { class: 'sb-streak', title: 'Antwort-Serie' }, QM.icon('fire'), String(r.streak)) : h('span'),
           score);
@@ -663,9 +667,11 @@
         continue;
       }
       const col = h('div', { class: `pod-col place-${place}` },
+        place === 1 ? h('div', { class: 'pod-rays', 'aria-hidden': 'true' }) : null,
+        place === 1 ? h('div', { class: 'pod-mystery', 'aria-hidden': 'true', text: '?' }) : null,
         h('div', { class: 'pod-person' },
           place === 1 ? h('span', { class: 'pod-crown', html: ICONS.crown }) : null,
-          h('span', { class: 'pod-av', text: AVATARS[p.avatar] || '' }),
+          QM.avatarEl(p.avatar, 'pod-av'),
           h('span', { class: 'pod-name', text: p.name }),
           h('span', { class: 'pod-score', text: `${fmt(p.score)} Punkte` })),
         h('div', { class: 'pod-block' },
@@ -679,12 +685,18 @@
       h('button', { class: 'btn btn-dark', type: 'button', onClick: replay }, 'Nochmal spielen'),
       h('button', { class: 'btn btn-primary', type: 'button', onClick: newGame }, 'Neues Spiel'),
       tools());
-    const el = h('section', { class: 'podium' },
+    const el = h('section', { class: 'podium is-dark' },
+      h('div', { class: 'pod-dim', 'aria-hidden': 'true' }),
+      h('div', { class: 'pod-lights', 'aria-hidden': 'true' }, h('i'), h('i'), h('i')),
       h('h1', { class: 'pod-title', text: 'Siegerehrung' }),
       stage,
-      actions);
+      actions,
+      h('div', { class: 'pod-flash', 'aria-hidden': 'true' }));
 
+    // Zeitplan wie bisher (die Handys zeigen ihr Ergebnis im selben Takt):
+    // Platz 3 → Platz 2 → Trommelwirbel → Sieger
     const timers = [];
+    let stopFireworks = null;
     const at = (ms, fn) => timers.push(setTimeout(fn, ms));
     const show = (place) => {
       const c = cols.get(place);
@@ -699,18 +711,35 @@
       at(t, () => { show(2); audio.sfx.hit(2); });
       t += 1600;
     }
-    at(t, () => audio.sfx.roll(2.4));
+    at(t, () => {
+      audio.sfx.roll(2.4);
+      el.classList.add('is-roll');
+      const c = cols.get(1);
+      if (c) c.classList.add('is-block');
+    });
     t += 2500;
     at(t, () => {
+      el.classList.remove('is-roll');
+      el.classList.add('is-winner');
+      el.classList.remove('is-dark');
       show(1);
       audio.sfx.fanfare();
       const person = cols.get(1) && cols.get(1).querySelector('.pod-person');
       const rect = person && person.getBoundingClientRect();
-      QM.confetti({ origin: rect ? { x: rect.left + rect.width / 2, y: rect.top + 30 } : null, count: 200 });
-      QM.confetti({ count: 140, duration: 6500 });
+      QM.confetti({ origin: rect ? { x: rect.left + rect.width / 2, y: rect.top + 30 } : null, count: 220 });
+      QM.confettiCannons();
+      stopFireworks = QM.fireworks({ duration: 9000, every: 650 });
+      at(2600, () => QM.confettiCannons());
+      at(4200, () => QM.confetti({ count: 160, duration: 6500 }));
     });
     at(t + 1400, () => el.classList.add('is-done'));
-    return { el, destroy() { timers.forEach(clearTimeout); } };
+    return {
+      el,
+      destroy() {
+        timers.forEach(clearTimeout);
+        if (stopFireworks) stopFireworks();
+      },
+    };
   }
 
   function showResults(s) {
@@ -731,7 +760,7 @@
             h('th', { text: 'Platz' }), h('th', { text: 'Spieler' }), h('th', { text: 'Richtig' }), h('th', { text: 'Punkte' }))),
           h('tbody', null, rows.map((p) => h('tr', { class: p.rank <= 3 ? `top top-${p.rank}` : '' },
             h('td', { text: `${p.rank}.` }),
-            h('td', null, h('span', { class: 'res-av', text: AVATARS[p.avatar] || '' }), h('span', { text: p.name })),
+            h('td', null, QM.avatarEl(p.avatar, 'res-av'), h('span', { text: p.name })),
             h('td', { text: `${p.correct}/${s.quiz.total}` }),
             h('td', { text: fmt(p.score) })))))));
     wrap.addEventListener('click', (e) => { if (e.target === wrap) close(); });

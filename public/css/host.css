@@ -532,3 +532,107 @@
   .qs .tile { min-height: 52px; }
   .qs-media .bauble { --size: clamp(80px, 20vh, 140px); }
 }
+
+/* ---------- Siegerehrung: Show mit Licht, Trommelwirbel und Feuerwerk ---------- */
+.podium { position: relative; }
+.pod-title, .pod-stage, .pod-actions { position: relative; z-index: 2; }
+.pod-dim {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse at 50% 110%, rgba(0, 0, 25, 0.3), rgba(0, 0, 12, 0.82));
+  opacity: 0;
+  transition: opacity 1.2s;
+}
+.podium.is-dark .pod-dim { opacity: 1; }
+.pod-lights { position: fixed; inset: 0; z-index: 1; pointer-events: none; opacity: 0; transition: opacity 0.8s; overflow: hidden; }
+.podium.is-dark .pod-lights { opacity: 1; }
+.pod-lights i {
+  position: absolute;
+  top: -8vh;
+  left: calc(var(--x) - 13vw);
+  width: 26vw;
+  height: 125vh;
+  background: linear-gradient(180deg, rgba(255, 248, 215, 0.6), rgba(255, 248, 215, 0.08) 80%, transparent);
+  clip-path: polygon(46% 0, 54% 0, 100% 100%, 0 100%);
+  transform-origin: 50% 0;
+  filter: blur(5px);
+  mix-blend-mode: screen;
+  animation: pod-beam 3.4s ease-in-out infinite alternate;
+  transition: transform 0.9s cubic-bezier(0.3, 1, 0.4, 1);
+}
+.pod-lights i:nth-child(1) { --x: 14vw; animation-delay: -1.2s; }
+.pod-lights i:nth-child(2) { --x: 50vw; animation-delay: -2.3s; }
+.pod-lights i:nth-child(3) { --x: 86vw; }
+.podium.is-roll .pod-lights i { animation: pod-flicker 0.18s linear infinite alternate; }
+.podium.is-roll .pod-lights i:nth-child(1) { transform: rotate(-19deg); }
+.podium.is-roll .pod-lights i:nth-child(3) { transform: rotate(19deg); }
+.podium.is-roll .pod-stage { animation: pod-tremble 0.1s linear infinite alternate; }
+.pod-flash { position: fixed; inset: 0; z-index: 50; pointer-events: none; background: #fff; opacity: 0; }
+.podium.is-winner .pod-flash { animation: pod-flash 1s ease-out; }
+
+/* Säulen wachsen aus dem Boden, die Spieler fallen von oben drauf */
+.pod-col { position: relative; opacity: 1; transform: none; transition: none; }
+.pod-col .pod-block { transform: scaleY(0); transform-origin: 50% 100%; transition: transform 0.75s cubic-bezier(0.2, 1.25, 0.35, 1); }
+.pod-col.is-shown .pod-block, .pod-col.is-block .pod-block { transform: none; }
+.pod-col .pod-person { opacity: 0; }
+.pod-col.is-shown .pod-person { animation: pod-drop 0.95s 0.35s cubic-bezier(0.3, 1.35, 0.5, 1) both; }
+.pod-mystery {
+  position: absolute;
+  left: 50%;
+  bottom: calc(clamp(140px, 36vh, 420px) + 0.6rem);
+  translate: -50% 0;
+  font-size: clamp(3rem, 2rem + 4vw, 6rem);
+  font-weight: 700;
+  line-height: 1;
+  color: #ffe08a;
+  text-shadow: 0 4px 0 #9a6608, 0 0 30px rgba(255, 209, 102, 0.6);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.pod-col.is-block:not(.is-shown) .pod-mystery { opacity: 1; animation: pod-wiggle 0.3s ease-in-out infinite alternate; }
+
+/* Der Sieger */
+.pod-rays {
+  position: absolute;
+  left: 50%;
+  bottom: calc(clamp(140px, 36vh, 420px) - 4vh);
+  width: min(80vh, 150%);
+  aspect-ratio: 1;
+  translate: -50% 35%;
+  z-index: -1;
+  border-radius: 50%;
+  background: repeating-conic-gradient(rgba(255, 226, 120, 0.34) 0deg 9deg, transparent 9deg 20deg);
+  -webkit-mask: radial-gradient(circle, #000 18%, transparent 68%);
+  mask: radial-gradient(circle, #000 18%, transparent 68%);
+  opacity: 0;
+  transition: opacity 1.2s;
+}
+.podium.is-winner .pod-rays { opacity: 1; animation: pod-spin 16s linear infinite; }
+.podium.is-winner .place-1 .pod-crown { animation: pod-crown 1.1s 1.1s cubic-bezier(0.3, 1.5, 0.5, 1) both, bob 2s 2.3s ease-in-out infinite; }
+.podium.is-winner .place-1 .pod-name {
+  color: #4a3000;
+  background: linear-gradient(110deg, #ffd04a 20%, #fff7cf 40%, #ffd04a 60%);
+  background-size: 260% 100%;
+  box-shadow: 0 0 30px rgba(255, 209, 102, 0.7);
+  animation: pod-shimmer 2.2s linear infinite;
+}
+.podium.is-winner .place-1 .pod-av { animation: pod-cheer 0.6s ease-in-out 1.4s 4 alternate, bob 2.4s 3.8s ease-in-out infinite; }
+.podium.is-winner .place-2 .pod-av, .podium.is-winner .place-3 .pod-av { animation: pod-clap 0.35s ease-in-out infinite alternate; }
+
+@keyframes pod-beam { from { transform: rotate(-26deg); } to { transform: rotate(26deg); } }
+@keyframes pod-flicker { from { opacity: 0.75; } to { opacity: 1; } }
+@keyframes pod-tremble { from { translate: -1px 0; } to { translate: 1px 1px; } }
+@keyframes pod-flash { from { opacity: 0.95; } to { opacity: 0; } }
+@keyframes pod-drop {
+  0% { opacity: 1; transform: translateY(-75vh) rotate(-10deg); }
+  70% { transform: translateY(6px) scale(1.06, 0.92); }
+  100% { opacity: 1; transform: none; }
+}
+@keyframes pod-wiggle { from { rotate: -8deg; scale: 1; } to { rotate: 8deg; scale: 1.08; } }
+@keyframes pod-spin { to { rotate: 360deg; } }
+@keyframes pod-crown { from { transform: translateY(-60vh) rotate(-40deg); opacity: 0; } 30% { opacity: 1; } }
+@keyframes pod-shimmer { from { background-position: 100% 0; } to { background-position: -160% 0; } }
+@keyframes pod-cheer { from { transform: translateY(0) rotate(0); } to { transform: translateY(-18%) rotate(8deg) scale(1.08); } }
+@keyframes pod-clap { from { transform: rotate(-6deg); } to { transform: rotate(6deg); } }

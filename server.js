@@ -317,6 +317,11 @@ const isOnline = (p) => p.conns.size > 0 || Date.now() - p.joined < 6000;
 
 const clampAvatar = (a) => {
   const n = Number(a);
+  // Eigene Figur: „c“ + 6 Ziffern (Haut, Outfit, Mütze, Augen, Mund, Extra)
+  if (typeof a === 'string' && /^c\d{6}$/.test(a)) {
+    const max = [5, 8, 8, 5, 5, 6];
+    if ([...a.slice(1)].every((d, i) => Number(d) < max[i])) return a;
+  }
   return Number.isInteger(n) && n >= 0 && n < CFG.avatars ? n : crypto.randomInt(0, CFG.avatars);
 };
 

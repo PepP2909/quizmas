@@ -465,3 +465,46 @@ button { touch-action: manipulation; -webkit-user-select: none; user-select: non
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
 }
+.fx-fireworks { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 55; pointer-events: none; }
+/* Eigene Figur statt Emoji: so groß wie ein Emoji an derselben Stelle */
+.is-char { display: inline-grid; place-items: center; line-height: 0; }
+.is-char .char-svg { width: 1.25em; height: 1.25em; display: block; }
+.bauble-emoji.is-char .char-svg { width: 1.9em; height: 1.9em; }
+
+/* ---------- Lebendige Kulisse ---------- */
+.bg-cloud {
+  position: fixed;
+  left: 0;
+  width: calc(34vw * var(--s, 1));
+  height: calc(9vh * var(--s, 1));
+  z-index: 0;
+  pointer-events: none;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(200, 215, 245, 0.14), rgba(200, 215, 245, 0));
+  filter: blur(8px);
+  animation: bg-drift 140s linear infinite;
+}
+@keyframes bg-drift { from { transform: translateX(-40vw); } to { transform: translateX(110vw); } }
+.bg-hills .smoke { fill: rgba(225, 233, 250, 0.5); transform-box: fill-box; transform-origin: center; animation: bg-smoke 4.2s linear infinite; }
+@keyframes bg-smoke {
+  0% { transform: translate(0, 0) scale(0.6); opacity: 0; }
+  15% { opacity: 0.75; }
+  100% { transform: translate(16px, -46px) scale(2.6); opacity: 0; }
+}
+.bg-hills .win { animation: bg-win 7s ease-in-out infinite; }
+@keyframes bg-win { 0%, 100% { opacity: 1; } 42% { opacity: 1; } 45% { opacity: 0.55; } 48% { opacity: 1; } 70% { opacity: 0.85; } }
+.bg-hills .tl { animation: twinkle 2.2s ease-in-out infinite; filter: drop-shadow(0 0 3px currentColor); }
+.bg-hills .sm-arm { transform-box: fill-box; transform-origin: 0% 100%; animation: bg-wave 1.6s ease-in-out infinite alternate; }
+@keyframes bg-wave { from { transform: rotate(-6deg); } to { transform: rotate(16deg); } }
+.bg-bunny {
+  position: fixed;
+  bottom: clamp(6px, 2.5vh, 26px);
+  left: 0;
+  width: clamp(34px, 3.2vw, 54px);
+  z-index: 2;
+  pointer-events: none;
+  animation: bg-run 14s linear forwards;
+}
+.bg-bunny svg { display: block; width: 100%; animation: bg-hop 0.55s ease-in-out infinite; }
+@keyframes bg-run { from { transform: translateX(-10vw); } to { transform: translateX(110vw); } }
+@keyframes bg-hop { 0%, 100% { translate: 0 0; rotate: 0deg; } 45% { translate: 0 -55%; rotate: -10deg; } 60% { translate: 0 -40%; rotate: 6deg; } }

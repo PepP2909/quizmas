@@ -457,3 +457,29 @@
   .hud-pill, .hud-score { font-size: 1.15rem; }
   .entry-card { width: min(460px, 100%); padding: 1.4rem; }
 }
+
+/* Sieger auf dem Handy: Medaille strahlt und hüpft */
+.pfinal-res.is-champ .bauble { animation: champ-bounce 0.7s cubic-bezier(0.3, 1.5, 0.5, 1) 4 alternate; filter: drop-shadow(0 0 26px rgba(255, 209, 102, 0.85)); }
+.pfinal-res.is-champ h1 { background: linear-gradient(110deg, #ffd04a 20%, #fff7cf 40%, #ffd04a 60%); background-size: 260% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: pod-shimmer-p 2.2s linear infinite; }
+@keyframes champ-bounce { to { transform: translateY(-14px) scale(1.06); } }
+@keyframes pod-shimmer-p { from { background-position: 100% 0; } to { background-position: -160% 0; } }
+
+/* Figur bauen */
+.av-card { max-height: calc(100dvh - 2rem); overflow-y: auto; }
+.cb-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 0.3rem; padding: 0.25rem; border-radius: 14px; background: #eef3fb; }
+.cb-tab { min-height: 40px; border: 0; border-radius: 11px; font: 600 1rem var(--font); color: #4a5a78; background: transparent; cursor: pointer; }
+.cb-tab.is-on { color: #1b2a4a; background: #fff; box-shadow: 0 2px 6px rgba(20, 40, 80, 0.15); }
+.cb { display: grid; gap: 0.7rem; }
+.cb-preview { display: grid; place-items: center; min-height: 130px; }
+.cb-preview .bauble { --size: 118px; }
+.cb-rows { display: grid; gap: 0.45rem; }
+.cb-row { display: grid; grid-template-columns: 4.6rem 1fr; align-items: center; gap: 0.5rem; }
+.cb-label { font-weight: 600; color: #4a5a78; }
+.cb-swatches { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+.cb-swatch { width: 30px; height: 30px; border-radius: 50%; border: 2px solid #d6deeb; background: var(--c); cursor: pointer; padding: 0; }
+.cb-swatch.is-on { border-color: #1b2a4a; box-shadow: 0 0 0 3px #f4b63f; }
+.cb-stepper { display: grid; grid-template-columns: 40px 1fr 40px; align-items: center; gap: 0.3rem; }
+.cb-arrow { height: 38px; border: 0; border-radius: 10px; font: 700 1.5rem/1 var(--font); color: #1b2a4a; background: #eef3fb; cursor: pointer; }
+.cb-arrow:active { transform: scale(0.92); }
+.cb-val { font-weight: 600; text-align: center; color: #1b2a4a; }
+.cb-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
