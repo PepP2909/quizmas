@@ -64,43 +64,48 @@
 
   /* ---------- Die Figur (eigenes SVG) ---------- */
   const FIGURE = `<svg class="santa-svg" viewBox="0 0 200 240" aria-hidden="true" focusable="false">
+    <defs><clipPath id="santa-belly"><path d="M58 238 C10 234 -2 196 14 174 C32 152 68 150 100 150 C132 150 168 152 186 174 C202 196 190 234 142 238Z"/></clipPath></defs>
     <g class="s-body">
-      <path d="M28 242 C28 186 54 156 100 154 C146 156 172 186 172 242Z" fill="#d62839"/>
-      <path d="M140 166 C160 180 170 205 172 242 H150 C152 210 148 186 140 166Z" fill="#b51d2f"/>
-      <rect x="91" y="156" width="18" height="86" fill="#fff"/>
-      <rect x="31" y="204" width="138" height="15" fill="#23202a"/>
-      <rect x="88" y="200.5" width="24" height="22" rx="3.5" fill="none" stroke="#f5c542" stroke-width="4.5"/>
+      <ellipse cx="74" cy="238" rx="20" ry="9" fill="#23202a"/><ellipse cx="126" cy="238" rx="20" ry="9" fill="#23202a"/>
+      <path d="M58 238 C10 234 -2 196 14 174 C32 152 68 150 100 150 C132 150 168 152 186 174 C202 196 190 234 142 238Z" fill="#d62839"/>
+      <g clip-path="url(#santa-belly)">
+        <path d="M152 160 C192 178 200 222 168 236 C176 210 172 184 152 160Z" fill="#b51d2f"/>
+        <ellipse cx="72" cy="196" rx="26" ry="14" fill="#fff" opacity=".13" transform="rotate(-20 72 196)"/>
+        <rect x="91" y="150" width="18" height="100" fill="#fff"/>
+        <path d="M0 196 Q100 222 200 196 V214 Q100 240 0 214Z" fill="#23202a"/>
+        <path d="M30 234 Q100 246 170 234" fill="none" stroke="#fff" stroke-width="9"/>
+      </g>
+      <rect x="85" y="198" width="30" height="25" rx="4" fill="none" stroke="#f5c542" stroke-width="5"/>
     </g>
     <g class="s-arm s-arm-l">
-      <path d="M50 172 L38 222" stroke="#c21f30" stroke-width="24" stroke-linecap="round"/>
-      <ellipse cx="38" cy="215" rx="14" ry="6.5" fill="#fff"/>
-      <circle cx="37" cy="228" r="11" fill="#1f7a4d"/>
+      <path d="M36 182 L22 228" stroke="#c21f30" stroke-width="28" stroke-linecap="round"/>
+      <ellipse cx="24" cy="219" rx="16" ry="7.5" fill="#fff"/>
+      <circle cx="21" cy="233" r="12.5" fill="#1f7a4d"/>
     </g>
     <g class="s-arm s-arm-r">
-      <path d="M150 172 L162 222" stroke="#c21f30" stroke-width="24" stroke-linecap="round"/>
-      <ellipse cx="162" cy="215" rx="14" ry="6.5" fill="#fff"/>
-      <circle cx="163" cy="228" r="11" fill="#1f7a4d"/>
+      <path d="M164 182 L178 228" stroke="#c21f30" stroke-width="28" stroke-linecap="round"/>
+      <ellipse cx="176" cy="219" rx="16" ry="7.5" fill="#fff"/>
+      <circle cx="179" cy="233" r="12.5" fill="#1f7a4d"/>
     </g>
     <g class="s-head">
-      <circle cx="72" cy="104" r="7.5" fill="#ff9aa6" opacity=".7"/>
-      <circle cx="100" cy="100" r="36" fill="#f6c9a8"/>
-      <circle cx="72" cy="105" r="7" fill="#ff9aa6" opacity=".55"/>
-      <circle cx="128" cy="105" r="7" fill="#ff9aa6" opacity=".55"/>
-      <path class="s-beard" d="M62 98 C55 132 70 170 100 178 C130 170 145 132 138 98 C130 113 118 119 100 119 C82 119 70 113 62 98Z" fill="#fff"/>
-      <circle cx="72" cy="150" r="9" fill="#fff"/><circle cx="128" cy="150" r="9" fill="#fff"/>
-      <circle cx="86" cy="168" r="9" fill="#fff"/><circle cx="114" cy="168" r="9" fill="#fff"/>
-      <path d="M70 140 Q78 150 74 160 M130 140 Q122 150 126 160 M100 160 v10" fill="none" stroke="#dbe4f0" stroke-width="2" stroke-linecap="round"/>
+      <ellipse cx="100" cy="101" rx="43" ry="39" fill="#f6c9a8"/>
+      <circle cx="66" cy="109" r="11" fill="#ff9aa6" opacity=".6"/>
+      <circle cx="134" cy="109" r="11" fill="#ff9aa6" opacity=".6"/>
+      <path class="s-beard" d="M55 98 C44 138 62 182 100 190 C138 182 156 138 145 98 C134 115 120 121 100 121 C80 121 66 115 55 98Z" fill="#fff"/>
+      <circle cx="62" cy="152" r="11" fill="#fff"/><circle cx="138" cy="152" r="11" fill="#fff"/>
+      <circle cx="78" cy="176" r="11" fill="#fff"/><circle cx="122" cy="176" r="11" fill="#fff"/><circle cx="100" cy="186" r="10" fill="#fff"/>
+      <path d="M64 140 Q74 152 68 164 M136 140 Q126 152 132 164 M90 166 q2 8 -2 14 M110 166 q-2 8 2 14" fill="none" stroke="#dbe4f0" stroke-width="2" stroke-linecap="round"/>
       <g class="s-mouth"></g>
-      <path class="s-stache" d="M100 116 C92 108 78 110 72 121 C80 128 92 126 100 120 C108 126 120 128 128 121 C122 110 108 108 100 116Z" fill="#fff" stroke="#dbe4f0" stroke-width="1.5"/>
-      <circle cx="100" cy="107" r="8.5" fill="#f08080"/><circle cx="97" cy="104" r="2.6" fill="#ffd0d0"/>
+      <path class="s-stache" d="M100 116 C91 107 74 109 68 122 C78 130 92 127 100 120 C108 127 122 130 132 122 C126 109 109 107 100 116Z" fill="#fff" stroke="#dbe4f0" stroke-width="1.5"/>
+      <circle cx="100" cy="107" r="10" fill="#f08080"/><circle cx="96.5" cy="103.5" r="3" fill="#ffd0d0"/>
       <g class="s-eyes"></g>
-      <path class="s-brow s-brow-l" d="M78 84 Q86 76 94 82" fill="none" stroke="#fff" stroke-width="5.5" stroke-linecap="round"/>
-      <path class="s-brow s-brow-r" d="M106 82 Q114 76 122 84" fill="none" stroke="#fff" stroke-width="5.5" stroke-linecap="round"/>
-      <path d="M62 66 C62 32 88 14 112 16 C138 18 156 34 167 58 L157 66 C151 52 143 46 135 46 C139 54 140 60 140 66Z" fill="#d62839"/>
-      <path d="M80 34 C90 24 104 21 116 22" fill="none" stroke="#ff6b7d" stroke-width="3" stroke-linecap="round" opacity=".6"/>
-      <rect x="57" y="60" width="86" height="17" rx="8.5" fill="#fff"/>
-      <rect x="57" y="70" width="86" height="7" rx="3.5" fill="#dbe4f0"/>
-      <circle cx="164" cy="63" r="10.5" fill="#fff"/>
+      <path class="s-brow s-brow-l" d="M77 84 Q86 75 95 82" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/>
+      <path class="s-brow s-brow-r" d="M105 82 Q114 75 123 84" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/>
+      <path d="M58 66 C58 30 88 12 112 14 C140 16 160 34 171 58 L161 66 C155 52 147 46 139 46 C143 54 144 60 144 66Z" fill="#d62839"/>
+      <path d="M78 34 C88 23 103 19 116 20" fill="none" stroke="#ff6b7d" stroke-width="3" stroke-linecap="round" opacity=".6"/>
+      <rect x="51" y="58" width="98" height="19" rx="9.5" fill="#fff"/>
+      <rect x="51" y="69" width="98" height="8" rx="4" fill="#dbe4f0"/>
+      <circle cx="168" cy="64" r="11.5" fill="#fff"/>
     </g>
   </svg>`;
 
@@ -211,7 +216,7 @@
       }, rand(2200, 5500));
     })();
 
-    /* --- Sprechen: Sprechblase, Lippenbewegung, optional Stimme --- */
+    /* --- Sprechen: nur Sprechblase und Lippenbewegung, kein Ton --- */
     function say(text, faceName, ms) {
       if (!text) return;
       if (faceName) setFace(faceName);
@@ -239,31 +244,6 @@
         open = !open;
         mouthEl.innerHTML = open ? MOUTHS.talk : MOUTHS[FACES[face][1]];
       }, 130);
-
-      speak(text);
-    }
-
-    let voice = null;
-    function speak(text) {
-      if (!opts.voice || !('speechSynthesis' in window)) return;
-      if (QM.audio && QM.audio.isMuted && QM.audio.isMuted()) return;
-      const clean = text.replace(/[\p{Extended_Pictographic}‍️]/gu, '').trim();
-      if (!clean) return;
-      try {
-        const synth = window.speechSynthesis;
-        if (!voice) voice = synth.getVoices().find((v) => /^de/i.test(v.lang)) || null;
-        synth.cancel();
-        const u = new SpeechSynthesisUtterance(clean);
-        u.lang = 'de-DE';
-        if (voice) u.voice = voice;
-        u.pitch = 0.55;
-        u.rate = 0.98;
-        u.volume = 0.9;
-        synth.speak(u);
-      } catch { /* ohne Stimme geht's auch */ }
-    }
-    if ('speechSynthesis' in window) {
-      window.speechSynthesis.addEventListener?.('voiceschanged', () => { voice = null; });
     }
 
     /* --- Requisiten & kleine Effekte --- */
@@ -373,6 +353,33 @@
         cls('is-tilt'); setFace('sneaky');
       } },
       wink: { ms: 1300, peek: true, run() { setFace('wink'); } },
+
+      // Nur wenn im Hintergrund Musik läuft: stille Emotes zum Takt
+      vibe: { ms: 5200, peek: true, music: true, run() {
+        cls('is-vibe'); setFace('happy');
+        every(700, () => puff(pick(['🎵', '🎶']), rand(55, 80), rand(5, 25)));
+      } },
+      sing: { ms: 4200, peek: true, music: true, run() {
+        cls('is-vibe'); setFace('sleep');
+        later(300, () => setFace('surprised'));
+        every(450, () => puff(pick(['🎵', '🎶', '♪']), rand(48, 58), 52));
+        later(2600, () => setFace('laugh'));
+      } },
+      guitar: { ms: 4600, music: true, run() {
+        pose('strum'); cls('is-rock'); setFace('laugh');
+        prop('🎸', 'at-hands big guitar');
+        every(600, () => puff(pick(['🎵', '🎶', '⚡']), rand(10, 90), rand(10, 35)));
+        later(2400, () => setFace('tongue'));
+      } },
+      conduct: { ms: 4400, music: true, run() {
+        pose('conduct'); cls('is-vibe'); setFace('think');
+        every(650, () => puff(pick(['🎵', '🎶']), rand(10, 90), rand(0, 20)));
+        later(2200, () => setFace('happy'));
+      } },
+      groove: { ms: 4400, music: true, run() {
+        cls('is-dance'); setFace(pick(['laugh', 'wink']));
+        every(550, () => puff(pick(['🎵', '🎶']), rand(15, 85), rand(10, 30)));
+      } },
     };
 
     function run(name) {
@@ -387,14 +394,17 @@
     (function idle() {
       setTimeout(() => {
         idle();
-        if (act || talking || document.hidden || mode === 'hide') return;
+        if (act || talking || document.hidden || mode === 'hide' || mode === 'perch') return;
         const chatter = opts.chatter ? opts.chatter(state) : null;
         if (chatter && Date.now() - lastSay > 9000 && Math.random() < 0.3) {
           say(chatter, pick(['happy', 'wink', 'sneaky']));
           return;
         }
-        const names = Object.keys(ACTIONS).filter((n) =>
-          n !== lastAct && (mode === 'full' || ACTIONS[n].peek) && !(reduce && !ACTIONS[n].peek));
+        const music = !!(opts.musicOn && opts.musicOn());
+        const ok = (n) => n !== lastAct && (mode === 'full' || ACTIONS[n].peek) && !(reduce && !ACTIONS[n].peek);
+        const all = Object.keys(ACTIONS).filter(ok);
+        const groovy = all.filter((n) => ACTIONS[n].music);
+        const names = music && groovy.length && Math.random() < 0.6 ? groovy : all.filter((n) => music || !ACTIONS[n].music);
         if (names.length) run(pick(names));
       }, rand(5500, 11000));
     })();
@@ -428,6 +438,10 @@
       if (m === mode) return;
       mode = m;
       root.dataset.mode = m;
+      if (m !== 'perch') {
+        root.style.removeProperty('--w');
+        root.style.removeProperty('--sb');
+      }
       if (m === 'hide') {
         stop();
         bubble.classList.remove('is-in');
@@ -448,8 +462,69 @@
     // Seinen Kommentar zur Auflösung gibt er dann zu Beginn der Rangliste ab.
     let revealLine = null;
 
+    /* --- Der Trickser: macht beim Antworten Werbung für eine FALSCHE Antwort --- */
+    // Er steht dann rechts oben auf den Antwort-Kacheln, in den Platz neben dem Antwort-Zähler eingepasst.
+    const SHAPE = ['den Stern', 'die Tanne', 'die Glocke', 'die Schneeflocke'];
+    const SHAPE_EMO = ['⭐', '🎄', '🔔', '❄️'];
+    let trick = null; // { i, name, emo, tile }
+
+    function fitPerch() {
+      if (mode !== 'perch') return;
+      const tiles = document.querySelector('.qs .tiles');
+      if (!tiles) return;
+      const t = tiles.getBoundingClientRect();
+      const count = document.querySelector('.qs .qs-count');
+      const mid = document.querySelector('.qs .qs-mid');
+      const c = count ? count.getBoundingClientRect() : null;
+      const normal = Math.min(220, Math.max(120, window.innerWidth * 0.12));
+      let top = mid ? mid.getBoundingClientRect().top : t.top - 200;
+      let maxW = c ? window.innerWidth - c.right - 14 : normal;
+      if (maxW < 70) { maxW = normal; if (c) top = c.bottom + 4; } // kein Platz daneben: über dem Zähler-Bereich
+      const w = Math.max(64, Math.min(normal, maxW, (t.top - top) / 1.08));
+      root.style.setProperty('--w', `${Math.round(w)}px`);
+      root.style.setProperty('--sb', `${Math.round(window.innerHeight - t.top - w * 0.06)}px`);
+    }
+    window.addEventListener('resize', fitPerch);
+
+    function trickName() {
+      const short = trick.text.length <= 24;
+      return short ? `„${trick.text}“` : trick.shape;
+    }
+    function trickPose() {
+      if (!act) act = 'trick';
+      pose('point');
+      if (!props.querySelector('.point')) prop('👈', 'point');
+    }
+    function trickSay(kind) {
+      if (mode !== 'perch' || !trick) return;
+      trickPose();
+      const n = trickName();
+      const S = trick.shape;
+      const E = trick.emo;
+      const lines = kind === 'hurry'
+        ? [`Schnell! ${n}! ${E}`, `Letzte Chance: ${n}!`, `Drückt ${S}! Jetzt! ${E}`]
+        : kind === 'first'
+          ? [`Psst… ${n} ist richtig! 😇`, `Nehmt ${S}! Ganz sicher! ${E}`, `Ich verrat's euch: ${n}! 🤫`]
+          : [`${n}! Hundertprozentig! 🤞`, `Der Weihnachtsmann lügt nie! ${n}!`, `Ich würde ${S} nehmen… 😏`,
+            `Vertraut mir, ${n}! Ich hab's auf meiner Liste!`, `Wer ${S} drückt, kriegt ein Geschenk! 🎁`, `Echt jetzt, ${n}! Ich schwör's!`];
+      say(pick(lines), kind === 'hurry' ? 'surprised' : pick(['wink', 'happy', 'sneaky', 'laugh']));
+    }
+    function startTrick(s) {
+      const q = s.question;
+      if (!q || q.trick == null) return false;
+      const tile = document.querySelectorAll('.qs .tiles .tile')[q.trick] || null;
+      trick = { i: q.trick, text: String(q.answers[q.trick] || ''), shape: SHAPE[q.styles[q.trick]] || 'diese da', emo: SHAPE_EMO[q.styles[q.trick]] || '', tile };
+      if (tile) tile.classList.add('santa-pick');
+      return true;
+    }
+    function endTrick() {
+      if (trick && trick.tile) trick.tile.classList.remove('santa-pick');
+    }
+
     function hostUpdate(prev, s) {
-      setMode({ intro: 'peek', answering: 'hide', reveal: 'hide' }[s.phase] || 'full');
+      const wantPerch = s.phase === 'answering' && s.question && s.question.trick != null;
+      setMode(wantPerch ? 'perch' : ({ intro: 'peek', answering: 'hide', reveal: 'hide' }[s.phase] || 'full'));
+      if (wantPerch) fitPerch();
       const changed = !prev || prev.phase !== s.phase || prev.qIndex !== s.qIndex;
 
       if (!changed) {
@@ -464,6 +539,9 @@
       }
 
       clearPhase();
+      endTrick();
+      if (s.phase !== 'answering' && s.phase !== 'reveal') trick = null;
+      if (act === 'trick') stop();
       if (s.phase !== 'reveal' && s.phase !== 'scoreboard') revealLine = null;
       if (!prev) {
         if (s.phase === 'lobby') soon(1200, () => react(say1('hello'), 'happy', 'wave'));
@@ -478,11 +556,28 @@
           soon(700, () => react(last ? say1('last') : dbl ? say1('double') : say1('intro'), last || dbl ? 'surprised' : pick(['think', 'wink', 'happy'])));
           break;
         }
+        case 'answering': {
+          if (!wantPerch) break;
+          soon(80, fitPerch);
+          soon(700, () => { stop(); fitPerch(); if (startTrick(s)) trickSay('first'); });
+          const left = s.phaseEnd - QM.clock.now();
+          for (let t = 6200; t < left - 7000; t += rand(5200, 6800)) soon(t, () => trickSay('more'));
+          if (left > 8000) soon(left - 5000, () => trickSay('hurry'));
+          break;
+        }
         case 'reveal': {
           const counts = (s.stats && s.stats.counts) || [];
           const right = ((s.question && s.question.correct) || []).reduce((a, i) => a + (counts[i] || 0), 0);
           const total = counts.reduce((a, b) => a + b, 0);
-          if (!total) revealLine = [say1('none'), 'sleep'];
+          const tr = s.question ? s.question.trick : null;
+          const fooled = tr != null ? counts[tr] || 0 : 0;
+          if (tr != null && total && fooled >= 1 && Math.random() < 0.75) {
+            revealLine = fooled === 1
+              ? ['Ho ho ho! Einer ist auf mich reingefallen! 😂', 'laugh', 'laugh']
+              : [`Ho ho ho! ${fooled} sind auf mich reingefallen! 😂`, 'laugh', 'laugh'];
+          } else if (tr != null && total && !fooled && Math.random() < 0.6) {
+            revealLine = [pick(['Hmpf! Keiner hört auf mich. 😤', 'Ihr seid zu schlau für mich! 😤']), 'angry'];
+          } else if (!total) revealLine = [say1('none'), 'sleep'];
           else if (!right) revealLine = [say1('zero'), 'dizzy'];
           else if (right === total) revealLine = [say1('all'), 'laugh', 'laugh'];
           else if (right / total < 0.35) revealLine = [say1('hard'), 'tongue'];

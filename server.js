@@ -226,6 +226,10 @@ function beginQuestion(game, index) {
   game.qIndex = index;
   game.answers = new Map();
   game.stats = null;
+  // Eine falsche Antwort, für die der Weihnachtsmann auf dem großen Bildschirm Werbung macht
+  const q = game.questions[index];
+  const wrong = q.answers.map((_, i) => i).filter((i) => !q.correct.includes(i));
+  game.trick = wrong.length ? wrong[Math.floor(Math.random() * wrong.length)] : null;
   setPhase(game, 'intro', readMs(game.questions[index]), () => openAnswers(game));
 }
 
@@ -425,6 +429,7 @@ function hostView(game) {
       time: q.time,
       double: q.double,
       correct: reveal ? q.correct : null,
+      trick: game.phase === 'answering' || reveal ? game.trick : null,
       info: reveal ? q.info : '',
       clip: q.type === 'audio' && clips().has(q.clipId)
         ? `/api/clip?pin=${encodeURIComponent(game.pin)}&token=${encodeURIComponent(game.hostToken)}&q=${q.clipId}`
