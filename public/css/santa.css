@@ -222,3 +222,8 @@
 .santa-sign-ico svg { width: 100%; height: 100%; }
 .santa-sign-text { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
 @keyframes sign-wave { from { rotate: -4deg; } to { rotate: 4deg; } }
+
+/* Nach dem Mogeln an Ort und Stelle ausblenden (nicht über die Antworten rutschen) */
+.santa-host[data-was='perch'] { left: var(--sl, auto); right: auto; bottom: var(--sb, 0px); opacity: 0; transition: opacity 0.25s; }
+.santa-host[data-mode='hide'][data-was='perch'] .santa-stage { transform: translateY(3%); transition: none; }
+.santa-snap, .santa-snap .santa-stage { transition: none !important; }

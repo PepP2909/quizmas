@@ -498,14 +498,32 @@
     });
 
     /* --- Anzeige je nach Spielphase --- */
+    let snapTimer = 0;
+    function clearPerch() {
+      delete root.dataset.was;
+      root.style.removeProperty('--w');
+      root.style.removeProperty('--sb');
+      root.style.removeProperty('--sl');
+    }
     function setMode(m) {
       if (m === mode) return;
+      const from = mode;
       mode = m;
       root.dataset.mode = m;
-      if (m !== 'perch') {
-        root.style.removeProperty('--w');
-        root.style.removeProperty('--sb');
-        root.style.removeProperty('--sl');
+      clearTimeout(snapTimer);
+      if (m === 'hide' && from === 'perch') {
+        // Er stand neben den Antworten: dort ausblenden statt quer über die Kacheln in die Ecke zu rutschen,
+        // danach unsichtbar zurück in die Ecke, damit er von dort wieder hochkommen kann
+        root.dataset.was = 'perch';
+        snapTimer = setTimeout(() => {
+          if (mode !== 'hide') return;
+          root.classList.add('santa-snap');
+          clearPerch();
+          void root.offsetWidth;
+          root.classList.remove('santa-snap');
+        }, 400);
+      } else if (m !== 'perch') {
+        clearPerch();
       }
       if (m === 'hide') {
         stop();
