@@ -1,0 +1,16 @@
+{
+  "name": "quizmas",
+  "version": "1.0.0",
+  "description": "Quizmas – ein Live-Weihnachtsquiz mit Host-Bildschirm und Beitritt per Game-PIN",
+  "main": "server.js",
+  "private": true,
+  "scripts": {
+    "start": "node server.js",
+    "online": "node server.js --online",
+    "bots": "node bots.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "UNLICENSED"
+}

@@ -1,0 +1,12 @@
+Eigene Hintergrundmusik für Quizmas
+====================================
+
+Leg hier deine Audiodateien ab (MP3, M4A, WAV, OGG oder FLAC).
+
+- Alle Dateien laufen als Playlist nacheinander (alphabetische Reihenfolge),
+  am Ende geht es wieder von vorn los - vom Start bis zur Siegerehrung.
+- Der erste Titel (bzw. die Anzahl) erscheint auf der Host-Seite.
+- Die Dateien gehen nur an die Host-Seite eines laufenden Spiels und sind
+  nicht direkt abrufbar.
+- Für die Online-Version sind die Titel als MP3 (192 kbit/s) gespeichert -
+  das lädt schneller und braucht weniger Platz als WAV.
