@@ -32,6 +32,7 @@
   let local = null; // eigene Antwort, bevor der Server sie bestätigt: { q, choice, late }
 
   QM.scene({ garland: true, density: 0.8 });
+  const santa = QM.santa({ role: 'player' });
   const hud = buildHud();
   boot();
 
@@ -110,6 +111,7 @@
       try { navigator.vibrate(s.result.correct ? 60 : [80, 60, 80]); } catch { /* egal */ }
     }
     render(s);
+    santa.update(prev, s);
   }
 
   function render(s) {

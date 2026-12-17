@@ -15,6 +15,11 @@
   let busy = false;
 
   QM.scene({ garland: true, moon: true });
+  const santa = QM.santa({
+    role: 'host',
+    voice: true,
+    chatter: (s) => (!s || s.phase === 'lobby' ? QM.pick(QM.santaLines.lobby) : null),
+  });
   document.addEventListener('keydown', onKey);
   document.addEventListener('fullscreenchange', syncTools);
   document.addEventListener('webkitfullscreenchange', syncTools);
@@ -194,6 +199,7 @@
     }
     sounds(prev, s);
     render(s);
+    santa.update(prev, s);
   }
 
   function render(s) {
