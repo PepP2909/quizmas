@@ -41,7 +41,8 @@ Tastatur am Host: `Leertaste`/`Enter`/`→` = weiter, `M` = Ton an/aus, `F` = Vo
 ## iPad-Tipps
 
 - Als **Host**: iPad quer halten, in Safari „Teilen → Zum Home-Bildschirm“ – dann läuft Quizmas im Vollbild.
-- Für Ton einmal auf den Bildschirm tippen (Safari erlaubt Musik erst nach einer Berührung); den Stummschalter am iPad prüfen.
+- Für Ton einmal auf den Bildschirm tippen (Safari erlaubt Töne erst nach einer Berührung); den Stummschalter am iPad prüfen.
+- Es gibt **keine Hintergrundmusik** (keine Songs), nur Soundeffekte: Klick, Countdown, Richtig/Falsch, Tusch.
 - Der Bildschirm bleibt während des Spiels an (über den öffentlichen https-Link).
 
 ## Fragen ändern
@@ -50,8 +51,8 @@ Alle Fragen stehen in **`quiz.js`** – mit Erklärung oben in der Datei. Nach e
 
 Hörfrage (Song rückwärts raten): Frage mit `type: 'audio'` anlegen, dazu `clip:` (Name der Audiodatei
 aus dem Ordner `musik` ohne Endung), optional `start:` (Sekunde) und `duration:` (Länge, höchstens 30).
-Der Ausschnitt läuft während der Frage rückwärts in Schleife, die Hintergrundmusik wird dabei leiser.
-Unterstützt werden 16-Bit-WAV-Dateien (wie die vorhandenen).
+Der Ausschnitt läuft während der Frage rückwärts in Schleife. Der Ordner `musik` ist derzeit leer
+(keine Hintergrundmusik) – für eine Hörfrage die WAV-Datei dort ablegen. Unterstützt werden 16-Bit-WAV-Dateien.
 
 ## Gut zu wissen
 

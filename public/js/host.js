@@ -18,7 +18,7 @@
   const santa = QM.santa({
     role: 'host',
     chatter: (s) => (!s || s.phase === 'lobby' ? QM.pick(QM.santaLines.lobby) : null),
-    musicOn: () => audio.running() && !audio.isMuted() && !!audio.nowPlaying(),
+    musicOn: () => audio.running() && !audio.isMuted(),
   });
   document.addEventListener('keydown', onKey);
   document.addEventListener('fullscreenchange', syncTools);
@@ -73,13 +73,6 @@
 
   function connect(s) {
     if (conn) conn.close();
-    // Eigene Hintergrundmusik (Ordner "musik" auf dem Server, alle Titel als Playlist) –
-    // nur mit Host-Schlüssel abrufbar
-    if (info && info.music) {
-      const q = `pin=${encodeURIComponent(s.pin)}&token=${encodeURIComponent(s.token)}`;
-      const tracks = info.music.tracks && info.music.tracks.length ? info.music.tracks : [{ name: info.music.name, id: info.music.id }];
-      audio.setTracks(tracks.map((t, i) => ({ url: `/api/music?${q}&i=${i}`, key: t.id })));
-    }
     conn = QM.connect({ role: 'host', pin: s.pin, token: s.token }, {
       state: onState,
       gone: (d) => {
@@ -89,7 +82,6 @@
         store.del(KEY);
         conn = null;
         state = null;
-        audio.music(null);
         showSetup(quiet ? '' : d && d.reason);
         ending = false;
       },
@@ -219,10 +211,7 @@
   }
 
   function sounds(a, b) {
-    // Eigene Musik läuft vom Start bis zur Siegerehrung durch (Playlist). Ohne eigene Dateien:
-    // Lobby „Jingle Bells“, bei den Fragen die Spannungs-Schleife, sonst Stille.
-    const own = audio.hasTrack();
-    audio.music(b.phase === 'lobby' ? 'lobby' : b.phase === 'answering' ? 'think' : own ? 'lobby' : null);
+    // Keine Hintergrundmusik mehr (Ordner "musik" ist leer) – nur noch Soundeffekte.
     if (a && a.phase === b.phase && a.qIndex === b.qIndex) {
       if (b.phase === 'lobby' && b.players.length > a.players.length) audio.sfx.join();
       return;
@@ -234,8 +223,6 @@
       setTimeout(() => audio.sfx.reveal(), 450);
     } else if (b.phase === 'scoreboard') audio.sfx.board();
   }
-
-  const songLabel = (n) => (n.length > 40 ? `${n.slice(0, 39)}…` : n);
 
   /* ---------- 1. Spiel einrichten ---------- */
   function showSetup(message) {
@@ -295,7 +282,7 @@
           h('div', { class: 'chips' },
             h('span', { class: 'chip', text: `${quiz.total} Fragen` }),
             h('span', { class: 'chip', text: `ca. ${quiz.minutes} Minuten` }),
-            h('span', { class: 'chip', text: info && info.music ? `♪ ${info.music.tracks && info.music.tracks.length > 1 ? `${info.music.tracks.length} Songs` : songLabel(info.music.name)}` : 'Mit Musik' })),
+            h('span', { class: 'chip', text: '♪ Soundeffekte' })),
           h('div', { class: 'setup-options' },
             sw('showOnDevices', 'Fragen & Antworten auf den Handys zeigen', 'Gut, wenn nicht alle den großen Bildschirm sehen'),
             sw('shuffleQuestions', 'Fragen mischen'),

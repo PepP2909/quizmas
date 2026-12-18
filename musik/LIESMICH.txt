@@ -1,12 +1,13 @@
-Eigene Hintergrundmusik für Quizmas
-====================================
+Ordner "musik"
+================
 
-Leg hier deine Audiodateien ab (MP3, M4A, WAV, OGG oder FLAC).
+Hier liegen keine Songs mehr - es läuft also keine Hintergrundmusik
+mehr, nur noch die Soundeffekte (Klick, Richtig/Falsch, Tusch usw.).
 
-- Alle Dateien laufen als Playlist nacheinander (alphabetische Reihenfolge),
-  am Ende geht es wieder von vorn los - vom Start bis zur Siegerehrung.
-- Der erste Titel (bzw. die Anzahl) erscheint auf der Host-Seite.
-- Die Dateien gehen nur an die Host-Seite eines laufenden Spiels und sind
-  nicht direkt abrufbar.
-- Für die Online-Version sind die Titel als MP3 (192 kbit/s) gespeichert -
-  das lädt schneller und braucht weniger Platz als WAV.
+Wofür der Ordner noch da ist:
+- Hörfragen (Frage mit type: 'audio' und clip: '<Dateiname ohne Endung>')
+  schneiden ihren Ausschnitt aus einer Datei in diesem Ordner und spielen
+  ihn rückwärts ab. Unterstützt werden 16-Bit-WAV-Dateien.
+- Legst du hier doch wieder Songs ab (MP3, M4A, WAV, OGG, FLAC), werden sie
+  ausgeliefert, aber nicht automatisch abgespielt - dafür müsste die
+  Playlist in public/js/host.js wieder eingeschaltet werden.
